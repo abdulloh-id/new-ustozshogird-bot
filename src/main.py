@@ -1,9 +1,10 @@
 import asyncio
-import os
 import logging
-from dotenv import load_dotenv
+import os
+
 from aiogram import Bot, Dispatcher, types
-from aiogram.filters import CommandStart, Command
+from aiogram.filters import Command, CommandStart
+from dotenv import load_dotenv
 
 # 1. Load environment variables from .env file
 load_dotenv()
