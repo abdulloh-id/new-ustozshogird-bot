@@ -1,0 +1,23 @@
+# config/remove_words.txt
+# Texnologiya emas so'zlar. Har qatorda bitta so'z/ibora.
+# => dan keyin foydalanuvchiga ko'rsatiladigan izoh (ixtiyoriy).
+# Katta-kichik harf, bo'shliq va tire hisobga olinmaydi.
+
+frontend => Soha nomi, texnologiya emas
+front end => Soha nomi, texnologiya emas
+front-end => Soha nomi, texnologiya emas
+backend => Soha nomi, texnologiya emas
+back end => Soha nomi, texnologiya emas
+back-end => Soha nomi, texnologiya emas
+fullstack => Soha nomi, texnologiya emas
+full stack => Soha nomi, texnologiya emas
+github => Platforma. Buni o'rniga Git deb yozing
+gitlab => Platforma. Buni o'rniga Git deb yozing
+bitbucket => Platforma
+landing page
+landing-page
+and more
+responsive
+adaptive
+mobile first
+cross-platform

@@ -1,88 +1,98 @@
+# src/main.py
 import asyncio
 import logging
-import os
 
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command, CommandStart
-from dotenv import load_dotenv
 
-# 1. Load environment variables from .env file
-load_dotenv()
+from new_ustozshogird_bot.config import ConfigError, get_config, reload_config
 
-# 2. Setup basic logging so we can see what the bot is doing in the terminal
+# Logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
 
-# 3. Get credentials from .env
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-ADMIN_IDS = os.getenv("ADMIN_IDS", "").split(",")
-CHANNEL_MAIN_ID = os.getenv("CHANNEL_MAIN_ID")
-CHANNEL_SOHALAR_ID = os.getenv("CHANNEL_SOHALAR_ID")
 
-# 4. Initialize Bot and Dispatcher (aiogram 3)
-bot = Bot(token=BOT_TOKEN)
-dp = Dispatcher()
+def _build_bot_and_dp() -> tuple[Bot, Dispatcher]:
+    cfg = get_config()
+    bot = Bot(token=cfg.bot_token)
+    dp = Dispatcher()
+    _register_handlers(dp, bot, cfg)
+    return bot, dp
 
-# ==========================================
-# HANDLERS
-# ==========================================
 
-@dp.message(CommandStart())
-async def command_start_handler(message: types.Message) -> None:
-    """
-    This handler receives messages with `/start` command
-    """
-    await message.answer(
-        "Assalomu alaykum! UstozShogird e'lon botiga xush kelibsiz. 🚀\n"
-        "Bot muvaffaqiyatli ishga tushdi."
-    )
-
-@dp.message(Command("test_channels"))
-async def test_channels_handler(message: types.Message) -> None:
-    """
-    Admin command to verify the bot can post to both test channels.
-    """
-    # Security check: only allow admins to use this command
-    if str(message.from_user.id) not in ADMIN_IDS:
-        return await message.answer("Bu buyruqdan faqat adminlar foydalanishi mumkin.")
-
-    logger.info(f"Admin {message.from_user.id} is testing channel connections...")
-
-    try:
-        # Send test message to Main Channel
-        await bot.send_message(
-            CHANNEL_MAIN_ID,
-            "✅ Test: UstozShogird kanaliga ulanish muvaffaqiyatli!"
+def _register_handlers(dp: Dispatcher, bot: Bot, cfg) -> None:
+    # --- /start ---
+    @dp.message(CommandStart())
+    async def command_start(message: types.Message) -> None:
+        direction_list = "\n".join(
+            f"• {d.title}" for d in cfg.directions.values()
+        )
+        await message.answer(
+            "Assalomu alaykum! UstozShogird e'lon botiga xush kelibsiz. 🚀\n\n"
+            f"Yo'nalishlar soni: {len(cfg.directions)}\n{direction_list}\n\n"
+            "Bot muvaffaqiyatli ishga tushdi. Config yuklandi ✅"
         )
 
-        # Send test message to Sohalar Channel
-        await bot.send_message(
-            CHANNEL_SOHALAR_ID,
-            "✅ Test: UstozShogirdSohalar kanaliga ulanish muvaffaqiyatli!"
-        )
+    # --- /test_channels ---
+    @dp.message(Command("test_channels"))
+    async def test_channels(message: types.Message) -> None:
+        if message.from_user.id not in cfg.admin_ids:
+            return await message.answer("Bu buyruqdan faqat adminlar foydalanishi mumkin.")
+        try:
+            await bot.send_message(cfg.channel_main_id, "✅ Test: UstozShogird kanali ishlayapti!")
+            await bot.send_message(cfg.channel_sohalar_id, "✅ Test: UstozShogirdSohalar kanali ishlayapti!")
+            await message.answer("🎉 Ikkala kanalga ham test xabari yuborildi!")
+        except Exception as e:
+            await message.answer(f"❌ Xatolik: {e}")
 
-        # Notify the admin in the private chat
-        await message.answer("🎉 Ikkala kanalga ham test xabari muvaffaqiyatli yuborildi!")
+    # --- /reload_config (admin only) ---
+    @dp.message(Command("reload_config"))
+    async def reload_cfg(message: types.Message) -> None:
+        if message.from_user.id not in cfg.admin_ids:
+            return await message.answer("Bu buyruqdan faqat adminlar foydalanishi mumkin.")
+        try:
+            new_cfg = reload_config()
+            # NOTE: bot instance keeps old token; for real reload you'd restart.
+            # But directions/remove_words/routing are now updated.
+            await message.answer(
+                f"✅ Config qayta yuklandi!\n"
+                f"Yo'nalishlar: {len(new_cfg.directions)}\n"
+                f"Remove words: {len(new_cfg.remove_words)}\n"
+                f"Routing qoidalari: {len(new_cfg.routing_rules)}"
+            )
+        except ConfigError as e:
+            await message.answer(f"❌ Config xatosi: {e}")
 
-    except Exception as e:
-        logger.error(f"Failed to send message to channel: {e}")
-        await message.answer(f"❌ Xatolik yuz berdi: {e}\n(Bot kanallarga admin qilib qo'shilganini tekshiring)")
+    # --- /config_info (admin only, shows loaded config summary) ---
+    @dp.message(Command("config_info"))
+    async def config_info(message: types.Message) -> None:
+        if message.from_user.id not in cfg.admin_ids:
+            return
+        lines = ["📋 YUKLANGAN CONFIG:", ""]
+        lines.append(f"Yo'nalishlar ({len(cfg.directions)}):")
+        for key, d in cfg.directions.items():
+            lines.append(f"  • {key}: {d.title} (#{d.hashtag}, {len(d.fields)} maydon, profile={d.profile_type})")
+        lines.append("")
+        lines.append(f"Remove words: {len(cfg.remove_words)} ta")
+        lines.append(f"Routing qoidalari: {len(cfg.routing_rules)} ta")
+        for r in cfg.routing_rules:
+            lines.append(f"  • {r.kind}: {', '.join(r.values)}")
+        await message.answer("\n".join(lines))
 
-# ==========================================
-# MAIN EXECUTION
-# ==========================================
 
 async def main() -> None:
     logger.info("Starting UstozShogird Bot...")
-    # Start polling. The bot will listen for updates from Telegram.
+    bot, dp = _build_bot_and_dp()
     await dp.start_polling(bot)
+
 
 if __name__ == "__main__":
     try:
-        # Run the asyncio event loop
         asyncio.run(main())
+    except ConfigError as e:
+        logger.error(f"❌ Config xatosi, bot ishga tushmadi: {e}")
     except (KeyboardInterrupt, SystemExit):
-        logger.info("Bot stopped by user.")
+        logger.info("Bot to'xtatildi.")

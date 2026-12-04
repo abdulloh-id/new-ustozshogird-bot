@@ -1,0 +1,149 @@
+# config/directions.yaml
+# Har bir yo'nalish uchun maydonlar, teglar va qoidalar.
+# Yangi yo'nalish qo'shish uchun shu faylga yangi blok qo'shing, kodni o'zgartirmasdan.
+
+directions:
+  ish_joyi:
+    title: "Ish joyi kerak"
+    hashtag: xodim              # teskari qoida: ish izlovchi uchun
+    cooldown_days: 14
+    profile_type: personal      # personal yoki company
+    name_label: "Xodim"
+    name_emoji: "👨‍💼"
+    target_channel: UstozShogird  # default, routing qoidalariga qarab o'zgarishi mumkin
+    fields:
+      # === Profilga saqlanadigan maydonlar ===
+      - { key: name,          emoji: "👨‍💼", label: "Ism",                  type: text,         required: true,  profile: true }
+      - { key: age,           emoji: "🕑",  label: "Yosh",                 type: age,          required: true,  profile: true }
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: true, max_words: 50 }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: occupation,    emoji: "💼",  label: "Kasbi",                type: text,         required: true,  profile: true }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat qilish vaqti", type: text,         required: true,  profile: true }
+      # === Har e'londa so'raladigan maydonlar ===
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: goal,          emoji: "🔎",  label: "Maqsad",               type: text,         required: true,  profile: false, no_links: true, max_words: 200 }
+
+  sherik:
+    title: "Sherik kerak"
+    hashtag: sherik
+    cooldown_days: 14
+    profile_type: personal
+    name_label: "Sherik"
+    name_emoji: "🏅"
+    target_channel: UstozShogird
+    fields:
+      - { key: name,          emoji: "🏅",  label: "Ism",                  type: text,         required: true,  profile: true }
+      - { key: age,           emoji: "🕑",  label: "Yosh",                 type: age,          required: true,  profile: true }
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: true, max_words: 50 }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: occupation,    emoji: "💼",  label: "Kasbi",                type: text,         required: true,  profile: true }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat qilish vaqti", type: text,         required: true,  profile: true }
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: goal,          emoji: "🔎",  label: "Maqsad",               type: text,         required: true,  profile: false, no_links: true, max_words: 200 }
+
+  xodim:
+    title: "Xodim kerak"
+    hashtag: ishJoyi            # teskari qoida: ish beruvchi uchun
+    cooldown_days: 14
+    profile_type: company
+    target_channel: UstozShogird
+    fields:
+      # === Kompaniya profiliga saqlanadigan maydonlar ===
+      - { key: company,       emoji: "🏢",  label: "Idora",                type: text,         required: true,  profile: true }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: responsible,   emoji: "✍️",  label: "Mas'ul",               type: text,         required: true,  profile: true }
+      # === Har e'londa so'raladigan maydonlar ===
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: false, max_words: 50 }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat vaqti",       type: text,         required: true,  profile: false }
+      - { key: work_hours,    emoji: "🕰",  label: "Ish vaqti",            type: text,         required: true,  profile: false }
+      - { key: salary,        emoji: "💰",  label: "Maosh",                type: money,        required: true,  profile: false }
+      - { key: extra,         emoji: "‼️",  label: "Qo'shimcha",           type: text,         required: false, profile: false, no_links: true, max_words: 200 }
+
+  ustoz:
+    title: "Ustoz kerak"
+    hashtag: shogird
+    cooldown_days: 14
+    profile_type: personal
+    name_label: "Shogird"
+    name_emoji: "🎓"
+    target_channel: UstozShogird
+    fields:
+      - { key: name,          emoji: "🎓",  label: "Ism",                  type: text,         required: true,  profile: true }
+      - { key: age,           emoji: "🕑",  label: "Yosh",                 type: age,          required: true,  profile: true }
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: true, max_words: 50 }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: occupation,    emoji: "💼",  label: "Kasbi",                type: text,         required: true,  profile: true }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat qilish vaqti", type: text,         required: true,  profile: true }
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: goal,          emoji: "🔎",  label: "Maqsad",               type: text,         required: true,  profile: false, no_links: true, max_words: 200 }
+
+  shogird:
+    title: "Shogird kerak"
+    hashtag: shogird
+    cooldown_days: 14
+    profile_type: personal
+    name_label: "Ustoz"
+    name_emoji: "🎓"
+    target_channel: UstozShogird
+    fields:
+      - { key: name,          emoji: "🎓",  label: "Ism",                  type: text,         required: true,  profile: true }
+      - { key: age,           emoji: "🕑",  label: "Yosh",                 type: age,          required: true,  profile: true }
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: true, max_words: 50 }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: occupation,    emoji: "💼",  label: "Kasbi",                type: text,         required: true,  profile: true }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat qilish vaqti", type: text,         required: true,  profile: true }
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: goal,          emoji: "🔎",  label: "Maqsad",               type: text,         required: true,  profile: false, no_links: true, max_words: 200 }
+
+  xizmat:
+    title: "Xizmat ko'rsatish"
+    hashtag: xizmat
+    cooldown_days: 14
+    profile_type: company
+    target_channel: UstozShogirdSohalar
+    fields:
+      - { key: company,       emoji: "🏢",  label: "Idora",                type: text,         required: true,  profile: true }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: responsible,   emoji: "✍️",  label: "Mas'ul",               type: text,         required: true,  profile: true }
+      - { key: services,      emoji: "📚",  label: "Xizmatlar",            type: services,     required: true,  profile: false, max_items: 3, max_words: 12 }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat vaqti",       type: text,         required: true,  profile: false }
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: extra,         emoji: "‼️",  label: "Qo'shimcha",           type: text,         required: false, profile: false, no_links: true, max_words: 200 }
+
+  oquv:
+    title: "O'quv markazi"
+    hashtag: oquvKursi
+    cooldown_days: 14
+    profile_type: company
+    target_channel: admin_decides
+    fields:
+      - { key: company,       emoji: "🎓",  label: "Idora",                type: text,         required: true,  profile: true }
+      - { key: telegram,      emoji: "🇺🇿", label: "Telegram",             type: telegram,     required: true,  profile: true, one_of: contact }
+      - { key: phones,        emoji: "📞",  label: "Aloqa",                type: phones,       required: true,  profile: true, max_items: 5, one_of: contact }
+      - { key: region,        emoji: "🌐",  label: "Hudud",                type: region,       required: true,  profile: true }
+      - { key: responsible,   emoji: "✍️",  label: "Mas'ul",               type: text,         required: true,  profile: true }
+      - { key: techs,         emoji: "📚",  label: "Texnologiya",          type: technologies, required: true,  profile: false, max_words: 50 }
+      - { key: price,         emoji: "💰",  label: "Narxi",                type: money,        required: true,  profile: false }
+      - { key: contact_hours, emoji: "🕰",  label: "Murojaat qilish vaqti", type: text,         required: true,  profile: false }
+      - { key: payment_type,  emoji: "💵",  label: "To'lov turi",          type: text,         required: true,  profile: false }
+      - { key: address,       emoji: "🏢",  label: "Manzil",               type: text,         required: false, profile: false }
+      - { key: landmark,      emoji: "📍",  label: "Mo'ljal",              type: text,         required: false, profile: false }
+      - { key: advantages,    emoji: "🎁",  label: "Afzalliklar",          type: text,         required: false, profile: false, no_links: true, max_words: 200 }
+      - { key: extra,         emoji: "‼️",  label: "Qo'shimcha",           type: text,         required: false, profile: false, no_links: true, max_words: 200 }
+
+# Kanalga ulanish havolalari (e'lon oxirida chiqadi)
+channel_links:
+  UstozShogird: "@UstozShogird kanaliga ulanish"
+  UstozShogirdSohalar: "@UstozShogirdSohalar kanaliga ulanish"

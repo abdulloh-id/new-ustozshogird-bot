@@ -1,0 +1,10 @@
+
+# config/routing.txt
+# Sohalar kanaliga chiqadigan e'lonlar qoidalari.
+# Bitta shart mos kelsa, e'lon @UstozShogirdSohalar'ga ketadi.
+# Boshqa hammasi @UstozShogird kanaliga chiqadi.
+# Satr formati:  shart: qiymat1, qiymat2, ...
+
+soha: SMM, Design, video montaj, oshpaz, sartarosh, til darsi
+yosh: < 18
+hudud: online
